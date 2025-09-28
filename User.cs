@@ -6,7 +6,7 @@ class Users
 {
     public string Name;
     string _password;
-    public List<string> Items = new List<string>();
+    public List<Inventory> Items = new List<Inventory>();
 
     public Users(string name, string password)
     {

@@ -4,6 +4,8 @@ using App;
 bool running = true;
 
 List<Users> users = new List<Users>(); // Lista med alla konton
+List<Users> items = new List<Users>();
+
 Users? active_user = null;
 
 while (running)
@@ -69,8 +71,36 @@ while (running)
                         switch (val)
                         {
                             case "1":
+                                Console.WriteLine("What items do you wanna add?");
+                                Console.WriteLine("----------------------------");
+                                Console.Write("Type: ");
+                                string type = Console.ReadLine();
+                                Console.Write("Color: ");
+                                string color = Console.ReadLine();
+                                items.Add(new Users(type, color));
+                                Console.WriteLine($"Your item {color} {type} has been added to your list. ");
+                                Console.ReadLine();
+
                                 break;
                             case "2":
+                                
+                                {
+                                    if (active_user.Items.Count == 0)
+                                    {
+                                        Console.WriteLine("Your inventory is empty. Add your item!");
+                                        Console.ReadKey();
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("----- INVENTORY -----");
+                                        foreach (Inventory i in active_user.Items)
+                                        {
+                                            i.ShowInfo();
+                                        }
+                                        Console.ReadKey();
+                                    }
+                                }
                                 break;
                             case "3":
                                 break;
