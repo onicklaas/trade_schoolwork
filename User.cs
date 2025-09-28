@@ -6,6 +6,7 @@ class Users
 {
     public string Name;
     string _password;
+    public List<string> Items = new List<string>();
 
     public Users(string name, string password)
     {
@@ -14,7 +15,7 @@ class Users
     }
     public bool TryLogin(string username, string password)
     {
-        return username == password;
+        return username == Name && password == _password;
     }
 
 }
