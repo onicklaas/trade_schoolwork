@@ -17,5 +17,10 @@ class Users
     {
         return username == Name && password == _password;
     }
+    public void addItems(string type, string color)
+    {
+        Inventory newItem = new Inventory(type, color);
+        Items.Add(newItem);
+    }
 
 }

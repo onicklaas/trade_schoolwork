@@ -1,15 +1,15 @@
-﻿using System.Linq.Expressions;
+﻿using System.Data.Common;
+using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 using App;
 bool running = true;
 
 List<Users> users = new List<Users>(); // Lista med alla konton
-List<Users> items = new List<Users>();
-
 Users? active_user = null;
 
 while (running)
 {
+    
     Console.WriteLine("----- Welcome to all the traders! -----");
     Console.WriteLine("=======================================");
     Console.WriteLine("Short about our service.\n- Trade your items.\n- Store your items.\n- This is a platform where all trades are secure, transparent, and built on trust ");
@@ -43,24 +43,35 @@ while (running)
 
             case "2":
                 if (active_user == null)
+                
                 {
                     Console.Write("Type your username: ");
                     string username = Console.ReadLine();
                     Console.Write("Type your password: ");
                     string password = Console.ReadLine();
+
+                    bool loginSucces = false;
                     foreach (Users u in users)
                     {
                         if (u.TryLogin(username, password))
                         {
                             Console.Clear();
                             active_user = u;
+                            loginSucces = true;
                             break;
                         }
                     }
+                    if (!loginSucces)
+                        {
+                            Console.WriteLine("There is no account by that name, please try again.");
+                            Console.WriteLine("Press ENTER to get back to the menu");
+                            Console.ReadLine();
+                            Console.Clear();
+                        }
                     while (active_user != null)
                     {
                         Console.Clear();
-                        Console.WriteLine($"----- Welcome back {active_user.Name} -----");
+                        Console.WriteLine($"------ Welcome back {active_user.Name} ------");
                         Console.WriteLine("============================");
                         Console.WriteLine("[1] Add your item ");
                         Console.WriteLine("[2] See your current items ");
@@ -71,19 +82,20 @@ while (running)
                         switch (val)
                         {
                             case "1":
-                                Console.WriteLine("What items do you wanna add?");
+                                Console.WriteLine("What item do you wanna add?");
                                 Console.WriteLine("----------------------------");
                                 Console.Write("Type: ");
                                 string type = Console.ReadLine();
                                 Console.Write("Color: ");
                                 string color = Console.ReadLine();
-                                items.Add(new Users(type, color));
+                                active_user.addItems(type, color);
+                                //items.Add(new Users(type, color));
                                 Console.WriteLine($"Your item {color} {type} has been added to your list. ");
                                 Console.ReadLine();
 
                                 break;
                             case "2":
-                                
+
                                 {
                                     if (active_user.Items.Count == 0)
                                     {
@@ -105,9 +117,16 @@ while (running)
                             case "3":
                                 break;
                             case "4":
+                                if (running == true)
+                                {
+                                    running = false;
+                                    Console.WriteLine($"Goodbye {active_user.Name}");
+                                    Console.ReadLine();
+                                  
+                                }
                                 break;
-                        }  
-                
+                        }
+
                     }
                 }
                 break;

@@ -17,6 +17,6 @@ public class Inventory
     }
     public void ShowInfo()
     {
-        Console.WriteLine($"Your current inventory \nType: {Type} Color:\n {Color}");
+        Console.WriteLine($"Your current inventory \nType: {Type} \nColor: {Color}");
     }
 }
