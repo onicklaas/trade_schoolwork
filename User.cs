@@ -6,7 +6,7 @@ class Users
 {
     public string Name;
     string _password;
-    public List<Inventory> Items = new List<Inventory>();
+    public List<Items> items = new List<Items>(); // Lista över användarnas Items
 
     public Users(string name, string password)
     {
@@ -17,10 +17,24 @@ class Users
     {
         return username == Name && password == _password;
     }
-    public void addItems(string type, string color)
+    public void addItems(string type, string description)
     {
-        Inventory newItem = new Inventory(type, color);
-        Items.Add(newItem);
+        Items newItem = new Items(type, description);
+        items.Add(newItem);
     }
+       public void AllShowInfo()
+    {
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine($"Items from user {Name}");
+        Console.WriteLine("-----------------------");
+        Console.ResetColor();
+        foreach (Items i in items)
+        {
+            Console.WriteLine($"Type: {i.Type} \nDescription: {i.Description} ");
+            Console.WriteLine("-----------------------");
+        }
+    }
+    
+    
 
 }
