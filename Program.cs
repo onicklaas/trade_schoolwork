@@ -119,7 +119,7 @@ while (running) // sålänge loopen är sann, gör detta
                                         Console.ReadLine(); // Komma vidare 
                                     }
                                     }
-                                    else // Anges något annat än 1-2 kommer användaren hit
+                                    else // Skrivs något annat in än 1-2, kommer användaren hit
                                     {
                                         Console.WriteLine("Wrong input, try again."); // Felmeddelande
                                         Console.ReadLine();
@@ -137,8 +137,42 @@ while (running) // sålänge loopen är sann, gör detta
                                     {
                                         u.AllShowInfo(); // Hämtar AllShowInfo från users klassen, för att visa vad alla användare har lagt till för items
                                     }
-                                Console.WriteLine("Press ENTER to continue"); // För att forsätta
-                                Console.ReadLine(); // Inväntar knapptryck
+                                    Console.WriteLine("---- Would you like to trade anything from the list?----");
+                                    Console.WriteLine();
+                                    Console.WriteLine("[1] Yes");
+                                    Console.WriteLine("[2] No");
+                                    string tradeInput = Console.ReadLine();
+                                    Console.Clear();
+                                if (tradeInput == "1")
+                                {
+                                    foreach (Users u in users)
+                                    {
+                                        u.AllShowInfo();
+                                    }
+                                    Console.WriteLine("Type the name of the owner of the item");
+                                    Console.ReadLine();
+
+                                }
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    Console.WriteLine("Press ENTER to continue"); // För att forsätta
+                                    Console.ReadLine(); // Inväntar knapptryck
                                 break; // Avslutar case 2 
                             case "3":
                                 break;
