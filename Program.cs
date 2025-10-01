@@ -72,7 +72,7 @@ while (running) // sålänge loopen är sann, gör detta
                         try{Console.Clear();}catch{}
                         Console.WriteLine($"------ Welcome back {active_user.Name} ------"); // Användare active_user.Namn för att välkomna användaren
                         Console.WriteLine("============================");
-                        Console.WriteLine("[1] Add an item or see your inventory ");
+                        Console.WriteLine("[1] Add an item or see your inventory "); // Lägg till eller se inventory
                         Console.WriteLine("[2] Browse a list of others items ");
                         Console.WriteLine("[3] See your trade requests ");
                         Console.WriteLine("[4] Log out ");
@@ -84,25 +84,26 @@ while (running) // sålänge loopen är sann, gör detta
                                 try{Console.Clear();}catch{}
                                 Console.WriteLine("============================");
                                 Console.WriteLine("What do you want to do?");
-                                Console.WriteLine("1. Add a new item");
-                                Console.WriteLine("2. See your current inventory");
-                                int choose = Convert.ToInt32(Console.ReadLine()); // Användaren skriver in 1 eller 2 som text, konventerar om en string till en int. Läser in svaret
-                                try{Console.Clear();}catch{}
-
-                                if (choose == 1) // Om svaret är 1 gå till detta scope
+                                Console.WriteLine("1. Add a new item"); // Lägga till ett item
+                                Console.WriteLine("2. See your current inventory"); // Kunna se vad man har lagt till
+                                string input1 = Console.ReadLine();
+                                try { Console.Clear(); } catch { }
+                                if(int.TryParse(input1, out int choose)) 
                                 {
-                                    Console.WriteLine("What item do you wanna add?");
-                                    Console.WriteLine("---------------------------");
-                                    Console.Write("Type: ");
-                                    string type = Console.ReadLine(); // Läser in typen och namnger den type för att göra det enklare för mig
-                                    Console.Write("Description: ");
-                                    string description = Console.ReadLine(); // läser in description, döper den till description för att göra det enklare för mig
-                                    active_user.addItems(type, description); // Lägger till ett nytt item till den inloggande användarens persnoliga lista
-                                    Console.WriteLine($"Your item {description} {type} has been added to your list! "); // Visar användaren vad den har lagt in 
-                                    Console.ReadLine(); // För att komma vidare 
-                                }
-                                else if (choose == 2) // Om valet är 2 
-                                {
+                                    if (choose == 1) // Om svaret är 1 gå till detta scope
+                                    {
+                                        Console.WriteLine("What item do you wanna add?");
+                                        Console.WriteLine("---------------------------");
+                                        Console.Write("Type: ");
+                                        string type = Console.ReadLine(); // Läser in typen och namnger den type för att göra det enklare för mig
+                                        Console.Write("Description: ");
+                                        string description = Console.ReadLine(); // läser in description, döper den till description för att göra det enklare för mig
+                                        active_user.addItems(type, description); // Lägger till ett nytt item till den inloggande användarens persnoliga lista
+                                        Console.WriteLine($"Your item {description} {type} has been added to your list! "); // Visar användaren vad den har lagt in 
+                                        Console.ReadLine(); // För att komma vidare 
+                                    }
+                                    else if (choose == 2) // Om valet är 2 
+                                    {
                                     if (active_user.items.Count == 0) // OM active_users items är 0 gå till detta scope
                                     {
                                         Console.WriteLine("Your inventory is empty. Add your item first!"); // Felmeddelande till användare
@@ -117,13 +118,14 @@ while (running) // sålänge loopen är sann, gör detta
                                         }
                                         Console.ReadLine(); // Komma vidare 
                                     }
-                                }
-                                else // Anges något annat än 1-2 kommer användaren hit
-                                {
-                                    Console.WriteLine("Wrong input, try again."); // Felmeddelande
-                                    Console.ReadLine();
-                                }
-                                break; // Avslutar case 1
+                                    }
+                                    else // Anges något annat än 1-2 kommer användaren hit
+                                    {
+                                        Console.WriteLine("Wrong input, try again."); // Felmeddelande
+                                        Console.ReadLine();
+                                    }
+                                }    
+                                    break; // Avslutar case 1
                             case "2": // Case 2 
                                     try{Console.Clear();}catch{} // -||-
                                     Console.WriteLine($"--------- Hello {active_user.Name} ---------"); // Hälsar användaren välkommen
