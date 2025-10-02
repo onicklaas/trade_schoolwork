@@ -1,3 +1,5 @@
+using System.Reflection.Metadata.Ecma335;
+
 namespace App;
 
 public class Trade

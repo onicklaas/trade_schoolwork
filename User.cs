@@ -24,10 +24,11 @@ class Users
     }
        public void AllShowInfo()
     {
-        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.ForegroundColor = ConsoleColor.DarkRed;
         Console.WriteLine($"Items from user {Name}");
-        Console.WriteLine("-----------------------");
         Console.ResetColor();
+        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=");
+        
         foreach (Items i in items)
         {
             Console.WriteLine($"Type: {i.Type} \nDescription: {i.Description} ");

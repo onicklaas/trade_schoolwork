@@ -9,7 +9,6 @@ public class Items
     public string Type;
     public string Description;
 
-    //List<Inventory> items = new List<Inventory>();
 
     public Items(string type, string description)
     {

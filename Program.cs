@@ -1,11 +1,14 @@
-﻿using System.Data.Common;
+﻿using System.ComponentModel;
+using System.Data.Common;
 using System.Linq.Expressions;
+using System.Reflection.Metadata.Ecma335;
 using System.Runtime.CompilerServices;
 using App;
 bool running = true; // Skapar en bool för att styra loopen
 
 List<Users> users = new List<Users>(); // Lista med alla konton
 Users? active_user = null; // Skapar en variabel som kan innehålla en användare, börjar på null
+List<Trade> allTrades = new List<Trade>();
 
 while (running) // sålänge loopen är sann, gör detta 
 {
@@ -130,11 +133,11 @@ while (running) // sålänge loopen är sann, gör detta
                                     try{Console.Clear();}catch{} // -||-
                                     Console.WriteLine($"--------- Hello {active_user.Name} ---------"); // Hälsar användaren välkommen
                                     Console.WriteLine("===========================");
-                                    Console.WriteLine();
                                     Console.WriteLine("Take a look at all the items \ncurrently up for trade!");
                                     Console.WriteLine("===========================");
                                     foreach (Users u in users) // Loopar igenom användarlistan, hämtar alla users och gör en variabel som heter u
                                     {
+                                        if (u != active_user)
                                         u.AllShowInfo(); // Hämtar AllShowInfo från users klassen, för att visa vad alla användare har lagt till för items
                                     }
                                     Console.WriteLine("---- Would you like to trade anything from the list?----");
@@ -142,39 +145,64 @@ while (running) // sålänge loopen är sann, gör detta
                                     Console.WriteLine("[1] Yes");
                                     Console.WriteLine("[2] No");
                                     string tradeInput = Console.ReadLine();
-                                    Console.Clear();
+                                    try {Console.Clear(); }catch{}
                                 if (tradeInput == "1")
                                 {
                                     foreach (Users u in users)
                                     {
-                                        u.AllShowInfo();
+                                        if (u != active_user)
+                                            u.AllShowInfo();
                                     }
-                                    Console.WriteLine("Type the name of the owner of the item");
-                                    Console.ReadLine();
+                                    Console.WriteLine("Choose an item from the list above. Who is the owner? Type their name: ");
+                                    string ownerName = Console.ReadLine();
+                                    Console.Clear();
+                                    foreach (Users u in users)
+                                    {
+                                        if (u.Name == ownerName)
+                                        {
+                                            foreach (Items i in u.items)
+                                            {
+                                                i.ShowInfo();
+                                                Console.WriteLine("Which item would you like to request? Type its name exactly as shown: ");
+                                                string request = Console.ReadLine();
+                                                Console.WriteLine("------------------");
+                                                foreach (Items items in u.items)
+                                                {
+                                                    if (items.Type == request)
+                                                    {
+                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending);
+                                                        allTrades.Add(newtrade);
+                                                        Console.WriteLine($"Trade sent from {newtrade.Sender} to {newtrade.Receiver} for {items.Type} ");
+                                                        newtrade.ShowTrade();
+                                                    }
+                                                    if (request == null)
+                                                    {
+                                                        Console.WriteLine("No matching items found");
+                                                        break;
+                                                    }
+                                                }
+                                            }
 
-                                }
+                                        }
+                                    }
+
                                     
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                                }
                                     Console.WriteLine("Press ENTER to continue"); // För att forsätta
                                     Console.ReadLine(); // Inväntar knapptryck
                                 break; // Avslutar case 2 
+                                
                             case "3":
+                                Console.WriteLine("---- Here can you see your requests ----");
+                                foreach (Trade t in allTrades)
+                                {
+                                    if (t.Receiver == active_user.Name)
+                                    {
+                                        t.ShowTrade();
+                                    }
+                                }
+                                
                                 break;
                             case "4": // Case 4
                                 
