@@ -27,12 +27,12 @@ class Users
         Console.ForegroundColor = ConsoleColor.DarkRed;
         Console.WriteLine($"Items from user {Name}");
         Console.ResetColor();
-        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=");
+        Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=");
         
         foreach (Items i in items)
         {
             Console.WriteLine($"Type: {i.Type} \nDescription: {i.Description} ");
-            Console.WriteLine("-----------------------");
+            Console.WriteLine("---------------------------");
         }
     }
     

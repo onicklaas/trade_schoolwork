@@ -84,14 +84,14 @@ while (running) // sålänge loopen är sann, gör detta
                         switch (val) // Switch med val
                         {
                             case "1":
-                                try{Console.Clear();}catch{}
+                                try { Console.Clear(); } catch { }
                                 Console.WriteLine("============================");
                                 Console.WriteLine("What do you want to do?");
                                 Console.WriteLine("1. Add a new item"); // Lägga till ett item
                                 Console.WriteLine("2. See your current inventory"); // Kunna se vad man har lagt till
                                 string input1 = Console.ReadLine();
                                 try { Console.Clear(); } catch { }
-                                if(int.TryParse(input1, out int choose)) 
+                                if (int.TryParse(input1, out int choose))
                                 {
                                     if (choose == 1) // Om svaret är 1 gå till detta scope
                                     {
@@ -107,45 +107,45 @@ while (running) // sålänge loopen är sann, gör detta
                                     }
                                     else if (choose == 2) // Om valet är 2 
                                     {
-                                    if (active_user.items.Count == 0) // OM active_users items är 0 gå till detta scope
-                                    {
-                                        Console.WriteLine("Your inventory is empty. Add your item first!"); // Felmeddelande till användare
-                                        Console.ReadLine(); // För att komma vidare
-                                    }
-                                    else // om användarens inventory inte är tomt, alltså om användaren har lagt till något item, gå till detta scope
-                                    {
-                                        Console.WriteLine("------ INVENTORY ------");
-                                        foreach (Items i in active_user.items) // Går igenom användarens items lista 
+                                        if (active_user.items.Count == 0) // OM active_users items är 0 gå till detta scope
                                         {
-                                            i.ShowInfo(); // Hämtar ShowInfo från klassen "Item"
+                                            Console.WriteLine("Your inventory is empty. Add your item first!"); // Felmeddelande till användare
+                                            Console.ReadLine(); // För att komma vidare
                                         }
-                                        Console.ReadLine(); // Komma vidare 
-                                    }
+                                        else // om användarens inventory inte är tomt, alltså om användaren har lagt till något item, gå till detta scope
+                                        {
+                                            Console.WriteLine("------ INVENTORY ------");
+                                            foreach (Items i in active_user.items) // Går igenom användarens items lista 
+                                            {
+                                                i.ShowInfo(); // Hämtar ShowInfo från klassen "Item"
+                                            }
+                                            Console.ReadLine(); // Komma vidare 
+                                        }
                                     }
                                     else // Skrivs något annat in än 1-2, kommer användaren hit
                                     {
                                         Console.WriteLine("Wrong input, try again."); // Felmeddelande
                                         Console.ReadLine();
                                     }
-                                }    
-                                    break; // Avslutar case 1
+                                }
+                                break; // Avslutar case 1
                             case "2": // Case 2 
-                                    try{Console.Clear();}catch{} // -||-
-                                    Console.WriteLine($"--------- Hello {active_user.Name} ---------"); // Hälsar användaren välkommen
-                                    Console.WriteLine("===========================");
-                                    Console.WriteLine("Take a look at all the items \ncurrently up for trade!");
-                                    Console.WriteLine("===========================");
-                                    foreach (Users u in users) // Loopar igenom användarlistan, hämtar alla users och gör en variabel som heter u
-                                    {
-                                        if (u != active_user)
+                                try { Console.Clear(); } catch { } // -||-
+                                Console.WriteLine($"--------- Hello {active_user.Name} ---------"); // Hälsar användaren välkommen
+                                Console.WriteLine("===========================");
+                                Console.WriteLine("Take a look at all the items \ncurrently up for trade!");
+                                Console.WriteLine("===========================");
+                                foreach (Users u in users) // Loopar igenom användarlistan, hämtar alla users och gör en variabel som heter u
+                                {
+                                    if (u != active_user)
                                         u.AllShowInfo(); // Hämtar AllShowInfo från users klassen, för att visa vad alla användare har lagt till för items
-                                    }
-                                    Console.WriteLine("---- Would you like to trade anything from the list?----");
-                                    Console.WriteLine();
-                                    Console.WriteLine("[1] Yes");
-                                    Console.WriteLine("[2] No");
-                                    string tradeInput = Console.ReadLine();
-                                    try {Console.Clear(); }catch{}
+                                }
+                                Console.WriteLine("---- Would you like to trade anything from the list?----");
+                                Console.WriteLine();
+                                Console.WriteLine("[1] Yes");
+                                Console.WriteLine("[2] No");
+                                string tradeInput = Console.ReadLine();
+                                try { Console.Clear(); } catch { }
                                 if (tradeInput == "1")
                                 {
                                     foreach (Users u in users)
@@ -163,14 +163,14 @@ while (running) // sålänge loopen är sann, gör detta
                                             foreach (Items i in u.items)
                                             {
                                                 i.ShowInfo();
-                                                Console.WriteLine("Which item would you like to request? Type its name exactly as shown: ");
+                                                Console.WriteLine("Which item would you like to request? Type the name exactly as shown: ");
                                                 string request = Console.ReadLine();
                                                 Console.WriteLine("------------------");
                                                 foreach (Items items in u.items)
                                                 {
                                                     if (items.Type == request)
                                                     {
-                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending);
+                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending, items.Type);
                                                         allTrades.Add(newtrade);
                                                         Console.WriteLine($"Trade sent from {newtrade.Sender} to {newtrade.Receiver} for {items.Type} ");
                                                         newtrade.ShowTrade();
@@ -186,32 +186,103 @@ while (running) // sålänge loopen är sann, gör detta
                                         }
                                     }
 
-                                    
+
 
                                 }
-                                    Console.WriteLine("Press ENTER to continue"); // För att forsätta
-                                    Console.ReadLine(); // Inväntar knapptryck
+                                Console.WriteLine("Press ENTER to continue"); // För att forsätta
+                                Console.ReadLine(); // Inväntar knapptryck
                                 break; // Avslutar case 2 
-                                
+
                             case "3":
-                                Console.WriteLine("---- Here can you see your requests ----");
+                                Console.WriteLine("---- Here are your incoming trade requests: ----");
                                 foreach (Trade t in allTrades)
                                 {
                                     if (t.Receiver == active_user.Name)
                                     {
                                         t.ShowTrade();
+
+                                        break;
                                     }
                                 }
-                                
+                                Console.ReadLine();
+                                Console.WriteLine("--------------------------");
+                                Console.WriteLine("Do you accept the offer? ");
+                                Console.WriteLine("[1] Yes ");
+                                Console.WriteLine("[2] No ");
+                                string choose1 = Console.ReadLine();
+
+                                if (choose1 == "1")
+                                {
+                                    foreach (Items i in active_user.items)
+                                    {
+                                        i.ShowInfo();
+                                        Console.WriteLine("----------------------");
+                                        Console.WriteLine($"What item from your inventory do you wanna trade for:  ");
+                                    }
+                                }
+                                else if (choose1 == "2")
+                                {
+
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Wrong input, try again.");
+
+                                }
+
                                 break;
                             case "4": // Case 4
-                                
+
+
+                                Console.WriteLine($"Goodbye {active_user.Name}"); // Skriver ut ett personligt goodbye meddelande
+                                Console.ReadLine();
+                                active_user = null; // Sätter vår användare till null, för att logga ut 
+                                break; // Hoppar ut ur loopen
+
+                            case "5":
+
+
+                                Console.WriteLine("Which user do you want to trade with?");
+                                Console.WriteLine("============================");
+                                foreach (Users u in users)
                                 {
-                                    Console.WriteLine($"Goodbye {active_user.Name}"); // Skriver ut ett personligt goodbye meddelande
-                                    Console.ReadLine();
-                                    active_user = null; // Sätter vår användare till null, för att logga ut 
-                                    break; // Hoppar ut ur loopen
+                                    if (u != active_user)
+                                    {
+                                        Console.WriteLine(u.Name + "\n ");
+                                    }
                                 }
+                                string ChosenUser = Console.ReadLine();
+                                // Select who you want to trade with
+                                bool Trading = true;
+                                while (Trading)
+                                {
+                                    foreach (Users user in users)
+                                    {
+                                        if (user.Name == ChosenUser)
+                                        {
+                                          user.AllShowInfo();
+                                        }
+                                    }
+                                    Console.ReadLine();
+                                }
+                                
+                                // Start a trading loop
+
+                                // Print all items the other user owns
+                                // ask user which item they would like to add
+                                // Add that item to the trades item list
+
+                                // Print all items I own
+                                // ask which item i would like to add to the trade
+                                // Add that item to the trades item list
+
+
+                                // if user entered DONE, finish the loop
+
+                                // add this trade to the list of all trades
+
+                                break;
+                        
                         }
 
                     }
