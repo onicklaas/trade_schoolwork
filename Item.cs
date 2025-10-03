@@ -17,8 +17,8 @@ public class Items
     }
     public void ShowInfo()
     {
-        Console.WriteLine($"Type: {Type} \nDescription: {Description} ");
-        Console.WriteLine("-----------------------");
+                Console.WriteLine($"Type: {Type} \nDescription: {Description} ");
+                Console.WriteLine("-----------------------");
     }
     
  

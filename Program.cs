@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using App;
 bool running = true; // Skapar en bool för att styra loopen
 
-List<Users> users = new List<Users>(); // Lista med alla konton
+List<Users> user = new List<Users>(); // Lista med alla konton
 Users? active_user = null; // Skapar en variabel som kan innehålla en användare, börjar på null
 List<Trade> allTrades = new List<Trade>();
 
@@ -34,7 +34,7 @@ while (running) // sålänge loopen är sann, gör detta
                 string username1 = Console.ReadLine(); // skapar en variabel vid namn username1 och läser in input
                 Console.Write("Password: "); // Val
                 string password1 = Console.ReadLine(); //  -||- Läser in password
-                users.Add(new Users(username1, password1)); // Lägger till vår användare i vår lista
+                user.Add(new Users(username1, password1)); // Lägger till vår användare i vår lista
                 Console.WriteLine(""); // Design
                 Console.WriteLine("Registration succesful. Let's get started!"); // -||-
                 Console.WriteLine("=========================================="); // -||-
@@ -53,7 +53,7 @@ while (running) // sålänge loopen är sann, gör detta
                     string password = Console.ReadLine(); // läser in lösenord
 
                     bool loginSucces = false; // Skapar en bool som sätts till falsk, om användare hittas i listan görs denna till true
-                    foreach (Users u in users) // Går igenom varje användare i listan, tilldelar de till variabeln u
+                    foreach (Users u in user) // Går igenom varje användare i listan, tilldelar de till variabeln u
                     {
                         if (u.TryLogin(username, password)) // kollar om u matchar användarnamn och lösenord,
                         {
@@ -135,7 +135,7 @@ while (running) // sålänge loopen är sann, gör detta
                                 Console.WriteLine("===========================");
                                 Console.WriteLine("Take a look at all the items \ncurrently up for trade!");
                                 Console.WriteLine("===========================");
-                                foreach (Users u in users) // Loopar igenom användarlistan, hämtar alla users och gör en variabel som heter u
+                                foreach (Users u in user) // Loopar igenom användarlistan, hämtar alla users och gör en variabel som heter u
                                 {
                                     if (u != active_user)
                                         u.AllShowInfo(); // Hämtar AllShowInfo från users klassen, för att visa vad alla användare har lagt till för items
@@ -148,7 +148,7 @@ while (running) // sålänge loopen är sann, gör detta
                                 try { Console.Clear(); } catch { }
                                 if (tradeInput == "1")
                                 {
-                                    foreach (Users u in users)
+                                    foreach (Users u in user)
                                     {
                                         if (u != active_user)
                                             u.AllShowInfo();
@@ -156,7 +156,7 @@ while (running) // sålänge loopen är sann, gör detta
                                     Console.WriteLine("Choose an item from the list above. Who is the owner? Type their name: ");
                                     string ownerName = Console.ReadLine();
                                     Console.Clear();
-                                    foreach (Users u in users)
+                                    foreach (Users u in user)
                                     {
                                         if (u.Name == ownerName)
                                         {
@@ -170,7 +170,7 @@ while (running) // sålänge loopen är sann, gör detta
                                                 {
                                                     if (items.Type == request)
                                                     {
-                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending, items.Type);
+                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending);
                                                         allTrades.Add(newtrade);
                                                         Console.WriteLine($"Trade sent from {newtrade.Sender} to {newtrade.Receiver} for {items.Type} ");
                                                         newtrade.ShowTrade();
@@ -241,35 +241,49 @@ while (running) // sålänge loopen är sann, gör detta
 
                             case "5":
 
-
+                                
                                 Console.WriteLine("Which user do you want to trade with?");
                                 Console.WriteLine("============================");
-                                foreach (Users u in users)
+                                foreach (Users u in user)
                                 {
                                     if (u != active_user)
                                     {
                                         Console.WriteLine(u.Name + "\n ");
                                     }
                                 }
+                                Console.WriteLine("Write their name: ");
                                 string ChosenUser = Console.ReadLine();
-                                // Select who you want to trade with
+
                                 bool Trading = true;
                                 while (Trading)
                                 {
-                                    foreach (Users user in users)
+                                    foreach (Users u in user)
                                     {
-                                        if (user.Name == ChosenUser)
+                                        if (u.Name == ChosenUser)
                                         {
-                                          user.AllShowInfo();
+                                            u.AllShowInfo();
                                         }
+                                        
                                     }
-                                    Console.ReadLine();
-                                }
-                                
-                                // Start a trading loop
 
-                                // Print all items the other user owns
-                                // ask user which item they would like to add
+                                    Console.WriteLine("What item do you want to receive?");
+                                    string ReceivedItem = Console.ReadLine();
+
+                                
+
+
+                                    
+
+
+
+
+                                }
+
+                                // Start a trading loop -----
+
+                                // Print all items the other user owns ----
+                                // Select who you want to trade with ----
+                                // ask user which item they would like to add ---
                                 // Add that item to the trades item list
 
                                 // Print all items I own

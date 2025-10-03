@@ -2,7 +2,7 @@ using System.ComponentModel;
 
 namespace App;
 
-class Users
+public class Users
 {
     public string Name;
     string _password;
@@ -32,7 +32,7 @@ class Users
         foreach (Items i in items)
         {
             Console.WriteLine($"Type: {i.Type} \nDescription: {i.Description} ");
-            Console.WriteLine("---------------------------");
+            Console.WriteLine("-----------------------");
         }
     }
     
