@@ -114,7 +114,7 @@ while (running) // sålänge loopen är sann, gör detta
                                         }
                                         else // om användarens inventory inte är tomt, alltså om användaren har lagt till något item, gå till detta scope
                                         {
-                                            Console.WriteLine("------ INVENTORY ------");
+                                            Console.WriteLine("------ I N V E N T O R Y ------");
                                             foreach (Items i in active_user.items) // Går igenom användarens items lista 
                                             {
                                                 i.ShowInfo(); // Hämtar ShowInfo från klassen "Item"
@@ -144,41 +144,42 @@ while (running) // sålänge loopen är sann, gör detta
                                 Console.WriteLine();
                                 Console.WriteLine("[1] Yes");
                                 Console.WriteLine("[2] No");
-                                string tradeInput = Console.ReadLine();
-                                try { Console.Clear(); } catch { }
-                                if (tradeInput == "1")
+                                string tradeInput = Console.ReadLine(); // läser in användare
+                                try { Console.Clear(); } catch { } // Clear 
+                                if (tradeInput == "1") // Om användare trycket 1 
                                 {
-                                    foreach (Users u in user)
+                                    foreach (Users u in user) // För varje användare i listan
                                     {
-                                        if (u != active_user)
-                                            u.AllShowInfo();
+                                        if (u != active_user) // Går igenom alla användare och visar deras item, men hoppar över den som är inloggad 
+
+                                            u.AllShowInfo(); // Visar Items
                                     }
-                                    Console.WriteLine("Choose an item from the list above. Who is the owner? Type their name: ");
-                                    string ownerName = Console.ReadLine();
-                                    Console.Clear();
-                                    foreach (Users u in user)
+                                    Console.WriteLine("Choose an item from the list above. Who is the owner? Type their name: "); // Fråga
+                                    string ownerName = Console.ReadLine(); // Läser in användare
+                                    try { Console.Clear(); } catch { }
+                                    foreach (Users u in user) // För varje användare i listan, variabel u
                                     {
-                                        if (u.Name == ownerName)
+                                        if (u.Name == ownerName) // Om användarens namn matcher det namn som skrevs som ägare (ownerName), gå vidare 
                                         {
-                                            foreach (Items i in u.items)
+                                            foreach (Items i in u.items) // Går igenom alla items som tillhör användare u
                                             {
-                                                i.ShowInfo();
-                                                Console.WriteLine("Which item would you like to request? Type the name exactly as shown: ");
-                                                string request = Console.ReadLine();
-                                                Console.WriteLine("------------------");
-                                                foreach (Items items in u.items)
+                                                i.ShowInfo(); // visa dennes items
+                                                Console.WriteLine("Which item would you like to request? Type the name exactly as shown: "); // Console fråga
+                                                string request = Console.ReadLine(); // Läser in användarens svar
+                                                Console.WriteLine("------------------"); //
+                                                foreach (Items items in u.items) // Går igenom alla items som tillhör användare u
                                                 {
-                                                    if (items.Type == request)
+                                                    if (items.Type == request) // Om användare u's items matchar det som användaren skrev
                                                     {
-                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending);
-                                                        allTrades.Add(newtrade);
-                                                        Console.WriteLine($"Trade sent from {newtrade.Sender} to {newtrade.Receiver} for {items.Type} ");
-                                                        newtrade.ShowTrade();
+                                                        Trade newtrade = new Trade(active_user.Name, u.Name, TradeStatus.Pending); // Skapar en ny trade, visar den som är inloggads namn, samt motpartens namn och status på traden
+                                                        allTrades.Add(newtrade); // Här lägger jag till traden i listan allTrades
+                                                        Console.WriteLine($"Trade sent from {newtrade.Sender} to {newtrade.Receiver} for {items.Type} "); // Här visas vem som skickar, vem som tar emot och sen vad det är för item
+                                                        newtrade.ShowTrade(); // Visar information om traden
                                                     }
-                                                    if (request == null)
+                                                    if (request == null) // Om användarens svar inte matchar något item
                                                     {
-                                                        Console.WriteLine("No matching items found");
-                                                        break;
+                                                        Console.WriteLine("No matching items found"); // Felmeddelande
+                                                        break; // Hoppar ut i scopet
                                                     }
                                                 }
                                             }
@@ -194,14 +195,14 @@ while (running) // sålänge loopen är sann, gör detta
                                 break; // Avslutar case 2 
 
                             case "3":
-                                Console.WriteLine("---- Here are your incoming trade requests: ----");
-                                foreach (Trade t in allTrades)
+                                Console.WriteLine("---- Here are your incoming trade requests: ----"); // Visar inkommande trades
+                                foreach (Trade t in allTrades) // Loopar igenom alla trades 
                                 {
-                                    if (t.Receiver == active_user.Name)
+                                    if (t.Receiver == active_user.Name) // Om den inloggande användare är mottagare av traden
                                     {
-                                        t.ShowTrade();
+                                        t.ShowTrade(); // Visa information om traden
 
-                                        break;
+                                        break; // Avslutar loopen 
                                     }
                                 }
                                 Console.ReadLine();
@@ -209,28 +210,28 @@ while (running) // sålänge loopen är sann, gör detta
                                 Console.WriteLine("Do you accept the offer? ");
                                 Console.WriteLine("[1] Yes ");
                                 Console.WriteLine("[2] No ");
-                                string choose1 = Console.ReadLine();
+                                string choose1 = Console.ReadLine(); // Användarens svar, sparas i choose1
 
-                                if (choose1 == "1")
+                                if (choose1 == "1") // om användare väljer 1 
                                 {
-                                    foreach (Items i in active_user.items)
+                                    foreach (Items i in active_user.items) // Loopar igenom den inloggades items
                                     {
-                                        i.ShowInfo();
+                                        i.ShowInfo();// Visar den inloggades items 
                                         Console.WriteLine("----------------------");
-                                        Console.WriteLine($"What item from your inventory do you wanna trade for:  ");
+                                        Console.WriteLine($"What item from your inventory do you wanna trade for:  "); // fråga
                                     }
                                 }
-                                else if (choose1 == "2")
+                                else if (choose1 == "2") // Om användare väljer 2
                                 {
 
                                 }
-                                else
+                                else // Om användare skriver något annat än 1 eller 2 
                                 {
-                                    Console.WriteLine("Wrong input, try again.");
+                                    Console.WriteLine("Wrong input, try again."); // Felmeddelande
 
                                 }
 
-                                break;
+                                break; // Avslutar loopen 
                             case "4": // Case 4
 
 
@@ -239,36 +240,35 @@ while (running) // sålänge loopen är sann, gör detta
                                 active_user = null; // Sätter vår användare till null, för att logga ut 
                                 break; // Hoppar ut ur loopen
 
-                            case "5":
+                            case "5": // case 5 
 
                                 
-                                Console.WriteLine("Which user do you want to trade with?");
+                                Console.WriteLine("Which user do you want to trade with?"); // Fråga
                                 Console.WriteLine("============================");
-                                foreach (Users u in user)
+                                foreach (Users u in user) // Loopar igenom alla användare i listan
                                 {
-                                    if (u != active_user)
+                                    if (u != active_user) // Om användaren inte är active_user(den inloggade)
                                     {
-                                        Console.WriteLine(u.Name + "\n ");
+                                        Console.WriteLine(u.Name + "\n "); // Skriver ut användarens namn
                                     }
                                 }
-                                Console.WriteLine("Write their name: ");
-                                string ChosenUser = Console.ReadLine();
+                                Console.WriteLine("Write their name: "); // Fråga
+                                string ChosenUser = Console.ReadLine(); // Sparar användarens svar 
 
-                                bool Trading = true;
-                                while (Trading)
+                                bool Trading = true; // Sätter en bool till true
+                                while (Trading) // Så länge trading är true, så ska loopen forsätta
                                 {
-                                    foreach (Users u in user)
+                                    foreach (Users u in user) // För varje användare i listan user
                                     {
-                                        if (u.Name == ChosenUser)
+                                        if (u.Name == ChosenUser) // Kollar om användarens namn matchar det valda användarnamnet
                                         {
-                                            u.AllShowInfo();
+                                            u.AllShowInfo(); // Visar alla items som tillhör den valda användare
                                         }
-                                        
+
                                     }
 
                                     Console.WriteLine("What item do you want to receive?");
                                     string ReceivedItem = Console.ReadLine();
-
                                 
 
 
